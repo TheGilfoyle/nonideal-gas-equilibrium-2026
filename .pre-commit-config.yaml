@@ -1,0 +1,22 @@
+default_install_hook_types: [pre-commit, commit-msg]
+default_stages: [pre-commit]
+
+repos:
+  - repo: local
+    hooks:
+      - id: ruff-check
+        name: Ruff lint
+        entry: ruff check
+        language: system
+        types: [python]
+      - id: ruff-format
+        name: Ruff format check
+        entry: ruff format --check
+        language: system
+        types: [python]
+      - id: conventional-commit
+        name: Conventional commit message
+        entry: >-
+          python -c "import re, sys; from pathlib import Path; sys.exit(0 if re.match(r'^(build|chore|ci|docs|feat|fix|perf|refactor|revert|style|test)(\([^)]*\))?!?: .+', Path(sys.argv[1]).read_text(encoding='utf-8')) else 'Use a conventional commit message')"
+        language: system
+        stages: [commit-msg]
